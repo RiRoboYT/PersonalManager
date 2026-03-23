@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A study task or exam",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["Project", "Assignment", "Exam"] },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "deadline": { "type": "string", "format": "date" },
+        "progress": { "type": "integer" },
+        "maxMarks": { "type": "integer" },
+        "marksObtained": { "type": "integer" },
+        "miniTasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": { "type": "string" },
+              "done": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "required": ["id", "type", "name", "subject", "deadline", "progress"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "AI-generated study report",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "avg": { "type": "integer" },
+        "category": { "type": "string" },
+        "feedback": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "subject", "avg", "category", "feedback", "date"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Active tasks for the user"
+    },
+    "/users/{userId}/archive/{taskId}": {
+      "schema": "Task",
+      "description": "Archived tasks for the user"
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Generated reports for the user"
+    }
+  }
+}
